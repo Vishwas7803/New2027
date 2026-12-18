@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 ✨ A Special Surprise</title>
+<!-- Google Fonts (falls back gracefully to serif/cursive if offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700;900&family=Poppins:wght@300;400;600&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. THEME VARIABLES
+   Palette: dark purple, midnight blue, pink, gold
+   ========================================================= */
+:root{
+  --midnight:#080a2b;
+  --purple:#2a0f4f;
+  --deep-purple:#150636;
+  --pink:#ff4fa3;
+  --rose:#ff8fc7;
+  --gold:#ffd56b;
+  --gold-deep:#e8a93a;
+  --white:#fff7ff;
+  --script:'Great Vibes','Brush Script MT',cursive;
+  --serif:'Playfair Display','Noto Serif Devanagari',Georgia,serif;
+  --sans:'Poppins','Segoe UI',system-ui,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--sans);
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 20% 10%, #4a1a7a 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, #7a1f6b 0%, transparent 50%),
+    linear-gradient(160deg,var(--midnight),var(--deep-purple) 60%,#12043a);
+  background-attachment:fixed;
+}
+
+/* Full-screen canvases / layers that sit behind or above content */
+#stars,#fx,#floaters{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:0}
+#floaters{z-index:1;overflow:hidden}
+#fx{z-index:2}
+
+/* =========================================================
+   2. SCREEN SYSTEM (smooth transitions between screens)
+   ========================================================= */
+.screen{
+  position:fixed;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:scale(.9);filter:blur(8px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease,visibility 0s .9s;
+}
+.screen.active{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:none;filter:none;
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease,visibility 0s 0s;
+}
+
+/* =========================================================
+   3. BUTTONS (glowing + hover effects)
+   ========================================================= */
+.btn{
+  position:relative;overflow:hidden;cursor:pointer;border:none;outline:none;
+  font-family:var(--sans);font-weight:600;letter-spacing:.5px;
+  font-size:clamp(.95rem,2.6vw,1.1rem);
+  padding:14px 34px;border-radius:50px;color:#2a0f4f;
+  background:linear-gradient(135deg,var(--gold),#fff0b8 50%,var(--gold-deep));
+  box-shadow:0 0 18px rgba(255,213,107,.55),0 8px 24px rgba(0,0,0,.35);
+  transition:transform .3s ease,box-shadow .3s ease;
+  animation:btnPulse 2.4s ease-in-out infinite;
+}
+.btn::after{ /* shine sweep */
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-20deg);transition:left .7s ease;
+}
+.btn:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 0 34px rgba(255,213,107,.95),0 12px 30px rgba(0,0,0,.4)}
+.btn:hover::after{left:140%}
+.btn:active{transform:scale(.96)}
+.btn.pink{color:#fff;background:linear-gradient(135deg,var(--pink),#ff7ac0 50%,#c93a8b);box-shadow:0 0 18px rgba(255,79,163,.6),0 8px 24px rgba(0,0,0,.35)}
+.btn.pink:hover{box-shadow:0 0 36px rgba(255,79,163,1),0 12px 30px rgba(0,0,0,.4)}
+@keyframes btnPulse{50%{box-shadow:0 0 30px rgba(255,213,107,.9),0 8px 24px rgba(0,0,0,.35)}}
+
+/* =========================================================
+   4. SCREEN 0 — SURPRISE GIFT BOX
+   ========================================================= */
+.surprise-title{
+  font-family:var(--script);font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.1;
+  background:linear-gradient(90deg,var(--gold),#fff,var(--rose),var(--gold));
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 6s linear infinite;
+  filter:drop-shadow(0 0 14px rgba(255,160,220,.5));
+  margin-bottom:10px;
+}
+@keyframes shimmer{to{background-position:300% 0}}
+
+/* gift box wrapper (floating + glow) */
+.gift{
+  position:relative;width:180px;height:200px;cursor:pointer;margin:10px 0 24px;
+  animation:floatY 3.2s ease-in-out infinite;
+}
+@keyframes floatY{50%{transform:translateY(-16px)}}
+.gift-glow{
+  position:absolute;left:50%;top:55%;width:300px;height:300px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,120,200,.55),rgba(255,213,107,.25) 40%,transparent 70%);
+  filter:blur(18px);animation:glow 2.4s ease-in-out infinite;border-radius:50%;
+}
+@keyframes glow{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.7}}
+
+.gift-box{position:absolute;left:10px;bottom:0;width:160px;height:110px;border-radius:6px 6px 12px 12px;
+  background:linear-gradient(135deg,#ff5fae,#b8268a);box-shadow:inset 0 -14px 24px rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.45)}
+.gift-box::before{ /* vertical ribbon */
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-deep))}
+.gift-lid{position:absolute;left:2px;bottom:104px;width:176px;height:42px;border-radius:8px;z-index:3;
+  background:linear-gradient(135deg,#ff7cbd,#d03f98);box-shadow:0 6px 14px rgba(0,0,0,.35);
+  transform-origin:left bottom;transition:transform 1s cubic-bezier(.5,-0.4,.3,1.2),opacity .9s ease .2s}
+.gift-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-deep))}
+/* bow */
+.bow{position:absolute;left:50%;top:-30px;width:70px;height:36px;transform:translateX(-50%)}
+.bow::before,.bow::after{content:"";position:absolute;top:0;width:36px;height:36px;
+  border:7px solid var(--gold);border-radius:50% 50% 50% 0;background:transparent}
+.bow::before{left:-6px;transform:rotate(-20deg)}
+.bow::after{right:-6px;transform:rotate(110deg)}
+.bow i{position:absolute;left:50%;top:10px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);
+  background:var(--gold);box-shadow:0 0 12px var(--gold)}
+/* light bursting out when opened */
+.gift-light{position:absolute;left:50%;bottom:90px;width:20px;height:20px;border-radius:50%;
+  transform:translateX(-50%) scale(0);background:#fff;opacity:0;z-index:2;
+  box-shadow:0 0 60px 40px rgba(255,220,140,.9),0 0 140px 90px rgba(255,110,200,.7)}
+.gift.open{animation:none}
+.gift.open .gift-lid{transform:translate(-30px,-150px) rotate(-35deg);opacity:0}
+.gift.open .gift-light{animation:burst 1.4s ease-out forwards}
+.gift.open .gift-box{animation:boxShake .6s ease}
+@keyframes burst{0%{opacity:1;transform:translateX(-50%) scale(0)}60%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(14)}}
+@keyframes boxShake{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+.hint{font-size:.85rem;opacity:.7;margin-top:14px}
+
+/* =========================================================
+   5. GREETING CARDS (3 unique designs)
+   ========================================================= */
+.card{
+  position:relative;width:min(560px,92vw);padding:clamp(30px,6vw,56px) clamp(22px,5vw,48px);
+  border-radius:28px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px var(--card-glow);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
+}
+.screen.active .card{animation:cardIn 1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes cardIn{from{opacity:0;transform:scale(.7) translateY(30px)}to{opacity:1;transform:none}}
+.card::before{ /* animated gold border sparkle */
+  content:"";position:absolute;inset:10px;border-radius:20px;border:1px dashed rgba(255,235,170,.55);pointer-events:none}
+.card .badge{font-size:clamp(2.2rem,8vw,3.2rem);margin-bottom:6px;animation:floatY 3s ease-in-out infinite;display:inline-block}
+.card h2{font-family:var(--script);font-weight:400;font-size:clamp(2rem,7vw,3rem);color:var(--gold);margin-bottom:14px;text-shadow:0 0 18px rgba(255,213,107,.6)}
+.card .msg{font-family:var(--serif);font-weight:500;font-size:clamp(1.05rem,3.6vw,1.45rem);line-height:1.65;margin-bottom:30px}
+.msg .w{display:inline-block;opacity:0;transform:translateY(10px);animation:wordIn .6s ease forwards}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots span.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* Card 1: pink -> purple dreamy gradient */
+.card.c1{--card-glow:rgba(255,100,190,.45);background:linear-gradient(145deg,rgba(255,92,170,.5),rgba(122,40,170,.6) 55%,rgba(40,16,100,.7))}
+/* Card 2: midnight blue & gold with starry feel */
+.card.c2{--card-glow:rgba(90,120,255,.5);background:linear-gradient(160deg,rgba(20,40,130,.7),rgba(10,10,60,.85) 60%,rgba(80,30,140,.6));border-color:rgba(255,213,107,.4)}
+.card.c2 h2{color:#bcd0ff;text-shadow:0 0 18px rgba(130,160,255,.8)}
+/* Card 3: warm rose-gold sunrise */
+.card.c3{--card-glow:rgba(255,190,100,.5);background:linear-gradient(150deg,rgba(255,150,90,.45),rgba(220,60,140,.55) 50%,rgba(90,20,120,.7))}
+.card.c3 h2{color:#fff0c0}
+
+/* =========================================================
+   6. FINAL CELEBRATION SCREEN
+   ========================================================= */
+#final{z-index:4;background:radial-gradient(ellipse at center,rgba(60,10,100,.35),rgba(5,3,25,.55))}
+.final-top{
+  font-family:var(--serif);font-weight:900;letter-spacing:2px;
+  font-size:clamp(1.3rem,5.6vw,3rem);margin-bottom:0;
+  background:linear-gradient(90deg,var(--gold),#fff,var(--pink),var(--gold));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite;
+  filter:drop-shadow(0 0 16px rgba(255,200,120,.6));
+}
+.final-top .l{display:inline-block;opacity:0;transform:translateY(40px) scale(.4)}
+#final.active .final-top .l{animation:letterIn .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.big-year{
+  font-family:var(--serif);font-weight:900;line-height:1;
+  font-size:clamp(5.5rem,27vw,17rem);
+  background:linear-gradient(180deg,#fff6cf 0%,var(--gold) 45%,var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,200,90,.85)) drop-shadow(0 0 60px rgba(255,90,180,.6));
+  opacity:0;
+}
+#final.active .big-year{animation:yearZoom 1.8s cubic-bezier(.2,1.2,.3,1) .9s forwards,yearGlow 2.5s ease-in-out 2.7s infinite}
+@keyframes yearZoom{0%{opacity:0;transform:scale(.1) rotate(-8deg)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@keyframes yearGlow{50%{transform:scale(1.05);filter:drop-shadow(0 0 40px rgba(255,220,120,1)) drop-shadow(0 0 90px rgba(255,90,180,.9))}}
+.final-name{font-family:var(--script);font-size:clamp(2rem,8vw,4rem);color:var(--rose);margin:6px 0 4px;
+  text-shadow:0 0 20px rgba(255,100,190,.8);opacity:0}
+#final.active .final-name{animation:fadeUp 1s ease 2.4s forwards}
+.final-msg{font-family:var(--serif);font-size:clamp(1rem,3.4vw,1.5rem);max-width:640px;line-height:1.6;margin:6px 0 26px;opacity:0}
+#final.active .final-msg{animation:fadeUp 1s ease 3s forwards}
+#final .btn{opacity:0}
+#final.active .btn{animation:fadeUp 1s ease 3.6s forwards,btnPulse 2.4s ease-in-out 4.6s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   7. FLOATING DECORATIONS & SOUND BUTTON
+   ========================================================= */
+.floater{position:absolute;bottom:-50px;animation:rise linear forwards;will-change:transform,opacity;user-select:none}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) rotate(0) scale(.6);opacity:0}
+  10%{opacity:.95}
+  100%{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--rot)) scale(1.1);opacity:0}
+}
+#sound{
+  position:fixed;top:14px;right:14px;z-index:20;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,213,107,.5);color:#fff;backdrop-filter:blur(8px);
+  box-shadow:0 0 16px rgba(255,213,107,.35);transition:.3s;
+}
+#sound:hover{transform:scale(1.12);box-shadow:0 0 28px rgba(255,213,107,.8)}
+
+@media (max-width:480px){
+  .gift{transform-origin:center;scale:.9}
+  .card{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<canvas id="stars"></canvas>
+<div id="floaters"></div>
+<canvas id="fx"></canvas>
+
+<!-- Mute / unmute background music -->
+<button id="sound" title="Toggle music" aria-label="Toggle music">🔊</button>
+
+<!-- ========== SCREEN 0: GIFT BOX ========== -->
+<section class="screen active" id="s0">
+  <h1 class="surprise-title">A Special Surprise For You ❤️</h1>
+
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+    <div class="gift-glow"></div>
+    <div class="gift-light"></div>
+    <div class="gift-lid"><div class="bow"><i></i></div></div>
+    <div class="gift-box"></div>
+  </div>
+
+  <button class="btn" id="openBtn"> Click to Open 🎁</button>
+  <p class="hint">Turn your sound on for the full magic 🎶</p>
+</section>
+
+<!-- ========== SCREEN 1: CARD ONE ========== -->
+<section class="screen" id="s1">
+  <div class="card c1">
+    <div class="badge">🎊</div>
+    <h2>Wishing You Joy</h2>
+    <p class="msg" data-msg="यह नया साल आपके जीवन में खुशियाँ, सफलता, प्यार और अनगिनत खूबसूरत पल लेकर आए।"></p>
+    <button class="btn pink next">Next Surprise →</button>
+    <div class="dots"><span class="on"></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- ========== SCREEN 2: CARD TWO ========== -->
+<section class="screen" id="s2">
+  <div class="card c2">
+    <div class="badge">🌟</div>
+    <h2>A Fresh Beginning</h2>
+    <p class="msg" data-msg="बीते कल की सारी चिंताओं को भूल जाइए। आने वाले कल के सपनों को गले लगाइए। 2027 आपके जीवन का अब तक का सबसे शानदार अध्याय बने!"></p>
+    <button class="btn next">Next Surprise →</button>
+    <div class="dots"><span></span><span class="on"></span><span></span></div>
+  </div>
+</section>
+
+<!-- ========== SCREEN 3: CARD THREE ========== -->
+<section class="screen" id="s3">
+  <div class="card c3">
+    <div class="badge">💖</div>
+    <h2>Smile, Dream, Share</h2>
+    <p class="msg" data-msg="2027 का हर दिन आपको मुस्कुराने की एक वजह, पूरा करने के लिए एक सपना, और अपनी खुशी बाँटने के लिए कोई खास इंसान दे।"></p>
+    <button class="btn pink" id="revealBtn">Reveal Final Surprise ✨</button>
+    <div class="dots"><span></span><span></span><span class="on"></span></div>
+  </div>
+</section>
+
+<!-- ========== FINAL: CELEBRATION ========== -->
+<section class="screen" id="final">
+  <h2 class="final-top" id="finalTop" aria-label="Happy New Year"></h2>
+  <div class="big-year">2027</div>
+  <div class="final-name" id="finalName"></div>
+  <p class="final-msg">आपका 2027 प्यार, हँसी, सफलता और अपार खुशियों से भरा हो ❤️</p>
+</section>
+
+<script>
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rand = (a,b) => Math.random()*(b-a)+a;
+
+const screens = ['s0','s1','s2','s3','final'].map(id => document.getElementById(id));
+let current = 0;       // index of the visible screen
+let floaterTimer = null;
+
+/* =========================================================
+   1. TWINKLING STAR BACKGROUND (canvas)
+   ========================================================= */
+const starCv = $('#stars'), sctx = starCv.getContext('2d');
+let stars = [];
+function sizeStars(){
+  starCv.width = innerWidth; starCv.height = innerHeight;
+  stars = Array.from({length: Math.min(180, Math.floor(innerWidth*innerHeight/6500))}, () => ({
+    x:rand(0,starCv.width), y:rand(0,starCv.height), r:rand(.4,1.9),
+    p:rand(0,Math.PI*2), s:rand(.01,.04), hue:Math.random()<.25 ? 45 : (Math.random()<.4 ? 320 : 230)
+  }));
+}
+function drawStars(){
+  sctx.clearRect(0,0,starCv.width,starCv.height);
+  for(const s of stars){
+    s.p += s.s;
+    const a = .35 + .65*Math.abs(Math.sin(s.p));
+    sctx.beginPath();
+    sctx.fillStyle = `hsla(${s.hue},90%,85%,${a})`;
+    sctx.shadowBlur = 8; sctx.shadowColor = `hsl(${s.hue},100%,75%)`;
+    sctx.arc(s.x,s.y,s.r,0,Math.PI*2); sctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+
+/* =========================================================
+   2. SCREEN TRANSITIONS
+   ========================================================= */
+function goTo(index){
+  screens[current].classList.remove('active');
+  current = index;
+  // small delay so the old screen fades out while the new one fades in
+  setTimeout(() => {
+    screens[current].classList.add('active');
+    revealMessage(screens[current]);
+    setFloaters(current);
+    if(current === 4) startCelebration(); else stopCelebration();
+  }, 450);
+}
+
+/* Word-by-word message reveal for cards */
+function revealMessage(screen){
+  const p = screen.querySelector('.msg');
+  if(!p) return;
+  const words = p.dataset.msg.split(' ');
+  p.innerHTML = words.map((w,i) => `<span class="w" style="animation-delay:${.5+i*.09}s">${w}</span>`).join(' ');
+}
+
+/* =========================================================
+   3. FLOATING HEARTS / STARS / SPARKLES (per screen)
+   ========================================================= */
+const floaterSets = {
+  0:['✨','💫','⭐'],
+  1:['💖','🌸','✨','💗'],
+  2:['⭐','🌟','💖','✨','💜','💫'],     // card 2: hearts, stars, sparkles
+  3:['✨','💛','🌟','🎆','💖'],
+  4:['🎉','✨','🎊','⭐','💖']
+};
+function setFloaters(idx){
+  clearInterval(floaterTimer);
+  const layer = $('#floaters'), set = floaterSets[idx] || floaterSets[0];
+  const rate = idx === 2 ? 260 : (idx === 4 ? 200 : 520);
+  floaterTimer = setInterval(() => {
+    const el = document.createElement('span');
+    el.className = 'floater';
+    el.textContent = set[Math.floor(Math.random()*set.length)];
+    el.style.left = rand(0,100) + 'vw';
+    el.style.fontSize = rand(14,34) + 'px';
+    el.style.setProperty('--dx', rand(-80,80) + 'px');
+    el.style.setProperty('--rot', rand(-180,180) + 'deg');
+    el.style.animationDuration = rand(6,11) + 's';
+    el.style.filter = 'drop-shadow(0 0 8px rgba(255,200,120,.9))';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 11500);
+  }, rate);
+}
+
+/* =========================================================
+   4. BACKGROUND MUSIC (generated with Web Audio — no files!)
+   A gentle music-box melody over a soft pad.
+   ========================================================= */
+let actx = null, master = null, musicOn = true, musicStarted = false, beat = 0, musicTimer = null;
+const N = {C4:261.63,D4:293.66,E4:329.63,G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,
+           F4:349.23,B4:493.88,F5:698.46,C3:130.81,F3:174.61,G3:196,A3:220};
+// melody (null = rest), 32 steps
+const melody = ['E5','G5','C5','G5','A5','G5','E5','D5', 'D5','F5','B4','F5','G5','F5','D5','C5',
+                'C5','E5','G4','E5','A4','C5','E5','G5', 'F5','E5','D5','B4','C5',null,'G5',null];
+const bass   = ['C3',null,null,null,'C3',null,null,null,'F3',null,null,null,'G3',null,null,null,
+                'A3',null,null,null,'F3',null,null,null,'G3',null,null,null,'C3',null,null,null];
+function tone(freq,type,vol,dur,when=0){
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  const t = actx.currentTime + when;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+dur+.05);
+}
+function musicStep(){
+  const i = beat % melody.length;
+  if(melody[i]) { tone(N[melody[i]],'triangle',.22,1.1); tone(N[melody[i]]*2,'sine',.05,.6); }
+  if(bass[i])   { tone(N[bass[i]],'sine',.3,2.2); tone(N[bass[i]]*1.5,'sine',.08,2); }
+  beat++;
+}
+function startMusic(){
+  if(musicStarted) return;
+  try{
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    master = actx.createGain(); master.gain.value = musicOn ? .5 : 0;
+    master.connect(actx.destination);
+    musicStarted = true;
+    musicTimer = setInterval(musicStep, 380);
+  }catch(e){ console.warn('Audio not supported', e); }
+}
+function chime(){ // sparkly sound for button presses
+  if(!actx || !musicOn) return;
+  [N.C5,N.E5,N.G5,N.C5*2].forEach((f,i) => tone(f,'sine',.18,.9,i*.07));
+}
+function pop(){ // firework "boom"
+  if(!actx || !musicOn) return;
+  tone(rand(70,120),'sine',.35,.5);
+  tone(rand(900,1600),'triangle',.05,.25,.02);
+}
+$('#sound').addEventListener('click', () => {
+  musicOn = !musicOn;
+  startMusic();
+  if(master) master.gain.setTargetAtTime(musicOn ? .5 : 0, actx.currentTime, .1);
+  if(actx && actx.state === 'suspended') actx.resume();
+  $('#sound').textContent = musicOn ? '🔊' : '🔇';
+});
+
+/* =========================================================
+   5. FIREWORKS + CONFETTI (canvas)
+   ========================================================= */
+const fxCv = $('#fx'), fx = fxCv.getContext('2d');
+let rockets = [], sparks = [], confetti = [], fxRunning = false, fxTimer = null, lastLaunch = 0;
+function sizeFx(){ fxCv.width = innerWidth; fxCv.height = innerHeight; }
+
+function launchRocket(x){
+  rockets.push({
+    x: x ?? rand(innerWidth*.12, innerWidth*.88), y: innerHeight + 10,
+    ty: rand(innerHeight*.12, innerHeight*.5),
+    vy: -rand(9,13), hue: rand(0,360)
+  });
+}
+function explode(x,y,hue){
+  pop();
+  const count = Math.floor(rand(70,120));
+  const style = Math.random();                // random burst shapes
+  for(let i=0;i<count;i++){
+    let ang = (Math.PI*2*i)/count, sp = rand(1.5,6.5);
+    if(style < .3) sp = 5.2;                  // perfect ring
+    if(style > .8){ ang += rand(-.1,.1); sp = rand(2,7); }
+    sparks.push({
+      x,y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
+      life:1, decay:rand(.008,.018), size:rand(1.5,3.2),
+      hue: Math.random()<.3 ? 45 : hue + rand(-25,25)   // sprinkle of gold
+    });
+  }
+}
+function burstConfetti(n){
+  const cols = ['#ffd56b','#ff4fa3','#8a5cff','#5ec8ff','#fff','#ff9ad5'];
+  for(let i=0;i<n;i++){
+    confetti.push({
+      x:rand(0,innerWidth), y:rand(-innerHeight*.4,-10),
+      w:rand(6,12), h:rand(10,18), vy:rand(1.5,4), vx:rand(-1.2,1.2),
+      rot:rand(0,6.28), vr:rand(-.15,.15), col:cols[Math.floor(Math.random()*cols.length)],
+      sway:rand(0,6.28)
+    });
+  }
+}
+function fxFrame(ts){
+  if(!fxRunning) return;
+  // fade previous frame -> glowing trails
+  fx.globalCompositeOperation = 'destination-out';
+  fx.fillStyle = 'rgba(0,0,0,.22)';
+  fx.fillRect(0,0,fxCv.width,fxCv.height);
+  fx.globalCompositeOperation = 'lighter';
+
+  // auto launch
+  if(ts - lastLaunch > 450){ launchRocket(); if(Math.random()<.4) launchRocket(); lastLaunch = ts; }
+
+  // rockets
+  for(let i=rockets.length-1;i>=0;i--){
+    const r = rockets[i];
+    r.y += r.vy; r.vy *= .985;
+    fx.beginPath(); fx.fillStyle = `hsl(${r.hue},100%,75%)`;
+    fx.arc(r.x,r.y,2.6,0,6.28); fx.fill();
+    if(r.y <= r.ty || r.vy > -2){ explode(r.x,r.y,r.hue); rockets.splice(i,1); }
+  }
+  // sparks
+  for(let i=sparks.length-1;i>=0;i--){
+    const s = sparks[i];
+    s.x += s.vx; s.y += s.vy; s.vy += .06; s.vx *= .985; s.vy *= .985; s.life -= s.decay;
+    if(s.life <= 0){ sparks.splice(i,1); continue; }
+    fx.beginPath();
+    fx.fillStyle = `hsla(${s.hue},100%,${60+s.life*20}%,${s.life})`;
+    fx.arc(s.x,s.y,s.size*s.life+.4,0,6.28); fx.fill();
+  }
+  // confetti (normal blend so colours stay solid)
+  fx.globalCompositeOperation = 'source-over';
+  for(let i=confetti.length-1;i>=0;i--){
+    const c = confetti[i];
+    c.sway += .05; c.x += c.vx + Math.sin(c.sway)*.8; c.y += c.vy; c.rot += c.vr;
+    if(c.y > innerHeight + 20){ c.y = -20; c.x = rand(0,innerWidth); }
+    fx.save(); fx.translate(c.x,c.y); fx.rotate(c.rot);
+    fx.fillStyle = c.col; fx.globalAlpha = .9;
+    fx.fillRect(-c.w/2,-c.h/2,c.w,c.h); fx.restore();
+  }
+  requestAnimationFrame(fxFrame);
+}
+function startCelebration(){
+  sizeFx(); rockets = []; sparks = []; confetti = [];
+  fxRunning = true; lastLaunch = 0;
+  burstConfetti(170);
+  // opening salvo of fireworks
+  for(let i=0;i<5;i++) setTimeout(() => launchRocket(innerWidth*(.15+i*.18)), i*250);
+  requestAnimationFrame(fxFrame);
+}
+function stopCelebration(){
+  fxRunning = false;
+  fx.clearRect(0,0,fxCv.width,fxCv.height);
+}
+// tap/click on the final screen to launch your own firework
+$('#final').addEventListener('pointerdown', e => {
+  if(e.target.closest('button')) return;
+  launchRocket(e.clientX);
+});
+
+/* =========================================================
+   6. FINAL TITLE — split into animated letters
+   ========================================================= */
+function buildFinalTitle(){
+  const text = '🎉 HAPPY NEW YEAR 🎉';
+  $('#finalTop').innerHTML = [...text].map((ch,i) =>
+    ch === ' ' ? ' ' : `<span class="l" style="animation-delay:${.1+i*.06}s">${ch}</span>`).join('');
+}
+
+/* =========================================================
+   7. BUTTON WIRING
+   ========================================================= */
+let opened = false;
+function openGift(){
+  if(opened) return; opened = true;
+  startMusic(); if(actx && actx.state === 'suspended') actx.resume();
+  chime();
+  $('#gift').classList.add('open');
+  $('#openBtn').style.visibility = 'hidden';
+  // little sparkle burst from the box
+  const layer = $('#floaters');
+  for(let i=0;i<22;i++){
+    const el = document.createElement('span');
+    el.className = 'floater'; el.textContent = ['✨','💖','⭐','🎉'][i%4];
+    el.style.left = (50 + rand(-12,12)) + 'vw'; el.style.bottom = '40vh';
+    el.style.fontSize = rand(18,36)+'px';
+    el.style.setProperty('--dx', rand(-200,200)+'px'); el.style.setProperty('--rot', rand(-360,360)+'deg');
+    el.style.animationDuration = rand(2.5,4.5)+'s';
+    layer.appendChild(el); setTimeout(()=>el.remove(),5000);
+  }
+  setTimeout(() => goTo(1), 1700);
+}
+$('#gift').addEventListener('click', openGift);
+$('#gift').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openGift(); }});
+$('#openBtn').addEventListener('click', openGift);
+
+// "Next Surprise →" buttons (cards 1 and 2)
+$$('.next').forEach(btn => btn.addEventListener('click', () => { chime(); goTo(current + 1); }));
+
+// Final reveal — personalise with the name entered on the first screen
+$('#revealBtn').addEventListener('click', () => {
+  chime();
+  $('#finalName').textContent = 'Happy New Year 2027 ❤️';
+  buildFinalTitle();
+  goTo(4);
+});
+
+
+/* =========================================================
+   8. INIT
+   ========================================================= */
+addEventListener('resize', () => { sizeStars(); sizeFx(); });
+sizeStars(); sizeFx(); drawStars(); setFloaters(0);
+// Browsers block autoplay audio, so start music on the first interaction anywhere
+addEventListener('pointerdown', () => { startMusic(); if(actx && actx.state==='suspended') actx.resume(); }, {once:true});
+</script>
+</body>
+</html>
